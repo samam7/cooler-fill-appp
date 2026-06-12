@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Cooler Fill</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Cooler Fill</h1>
+        <p>Scan empty products. Backstock sees the pickup list.</p>
+      </div>
+      <span class="badge">Amerimart</span>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="scan">Cooler Scan</button>
+      <button class="tab" data-tab="backstock">Backstock</button>
+      <button class="tab" data-tab="manager">Manager</button>
+    </nav>
+
+    <main>
+      <section id="scan" class="panel active">
+        <div class="card">
+          <h2>Add Empty Product</h2>
+          <label>UPC / Barcode</label>
+          <div class="row">
+            <input id="upc" inputmode="numeric" placeholder="Scan or type UPC" />
+            <button id="cameraBtn" class="secondary">Camera</button>
+          </div>
+          <div id="scanner" class="scanner hidden">
+            <video id="video" playsinline></video>
+            <button id="stopCamera" class="danger">Stop Camera</button>
+          </div>
+
+          <label>Product Name</label>
+          <input id="name" placeholder="Example: Coke 20oz" />
+
+          <div class="grid2">
+            <div>
+              <label>Qty Needed</label>
+              <input id="qty" inputmode="numeric" value="12" />
+            </div>
+            <div>
+              <label>Door / Shelf</label>
+              <input id="location" placeholder="Door 2 Shelf 3" />
+            </div>
+          </div>
+
+          <label>Backstock Location</label>
+          <input id="backroom" placeholder="Example: Soda pallet / Rack A" />
+
+          <button id="addBtn" class="primary">Add to Fill List</button>
+        </div>
+
+        <div class="card">
+          <h2>Today’s Scanned Items</h2>
+          <div id="scanList" class="list"></div>
+        </div>
+      </section>
+
+      <section id="backstock" class="panel">
+        <div class="card stickyTop">
+          <h2>Backstock Pickup List</h2>
+          <p class="muted">Pick these items and mark them picked.</p>
+        </div>
+        <div id="pickList" class="list"></div>
+      </section>
+
+      <section id="manager" class="panel">
+        <div class="card">
+          <h2>Manager Dashboard</h2>
+          <div class="stats">
+            <div><b id="needCount">0</b><span>Need Pick</span></div>
+            <div><b id="pickedCount">0</b><span>Picked</span></div>
+            <div><b id="filledCount">0</b><span>Filled</span></div>
+          </div>
+          <button id="exportBtn" class="secondary">Export CSV</button>
+          <button id="clearBtn" class="danger">Clear Completed</button>
+        </div>
+        <div id="managerList" class="list"></div>
+      </section>
+    </main>
+  </div>
+  <script src="https://unpkg.com/@zxing/browser@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
